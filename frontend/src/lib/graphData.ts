@@ -1,3 +1,5 @@
+import type { StylesheetJson } from 'cytoscape';
+
 export const mockGraphElements = [
   // NODES
   { data: { id: 'n1', label: 'Raj Kumar', type: 'PERSON', aliases: 'Raj, R.K.' } },
@@ -20,7 +22,7 @@ export const mockGraphElements = [
   { data: { id: 'e_hidden', source: 'n1', target: 'n4', label: 'POTENTIAL_ASSOCIATION', type: 'PREDICTED', confidence: 87 } }
 ];
 
-export const cytoscapeStylesheet = [
+export const cytoscapeStylesheet: StylesheetJson = [
   {
     selector: 'node',
     style: {
