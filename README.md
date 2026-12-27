@@ -7,7 +7,7 @@ An academic team prototype exploring how relationship graphs, structured evidenc
 | Module | Purpose |
 | --- | --- |
 | `frontend/` | React + TypeScript/Vite interface with case dashboard and investigation views; Cytoscape-based graph tooling |
-| `backend/backend/` | FastAPI routes for cases, entities, evidence, graph, dashboard, analysis, authentication and security |
+| `backend/backend/` | FastAPI demo routes for cases, entities, evidence, graph, dashboard, analysis, authentication and security; temporary in-memory storage and mock responses |
 | `database/` | PostgreSQL schema, synthetic seed and database documentation |
 | `AI_layer/` | Graph feature extraction, temporal proximity analysis, weighted association scoring and explanations |
 | `datasets/` | Synthetic case-related sample files and dataset generation script |
@@ -18,9 +18,10 @@ An academic team prototype exploring how relationship graphs, structured evidenc
 ```text
 Synthetic case data
        ↓
-PostgreSQL case/evidence storage + Neo4j graph queries
+Demo in-memory storage and mock graph responses
+(proposed PostgreSQL + Neo4j integration)
        ↓
-FastAPI routes + experimental graph/temporal scoring
+FastAPI demo routes | separate experimental scoring module
        ↓
 React investigation dashboard
 ```
@@ -35,7 +36,36 @@ npm install
 npm run dev
 ```
 
-For the backend, use an isolated Python environment, configure a local test PostgreSQL/Neo4j database, and review `database/README.md` and the FastAPI entry point. The prototype does not yet include a complete reproducible backend dependency manifest and integrated setup instructions. Some imports, configuration handling and API integration still need validation; do not assume the full stack is runnable without resolving them.
+### Main backend (local demo)
+
+From the repository root, create and activate a virtual environment, install the backend dependencies and use the real application entry point:
+
+```bash
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r backend/requirements.txt
+python -m uvicorn main:app --app-dir backend/backend --host 127.0.0.1 --port 8000
+```
+
+Open `http://127.0.0.1:8000/docs` for the demo API. The current case/evidence services use temporary in-memory data; graph and scoring responses in the main API are mocks. The separate experimental AI layer's Neo4j integration is not wired into these routes. No live database or paid AI provider is needed to run the main demo's smoke tests. All five synthetic API smoke tests passed in Python 3.12; the separate security-module API script also passed locally. Neither result establishes a production-ready service.
+
+```bash
+cd backend/backend
+python -m unittest test_smoke.py -v
+```
+
+### Separate security-module prototype
+
+From the repository root:
+
+```bash
+cd security_module
+python -m pip install -r requirements.txt
+python test_api.py
+```
+
+This module is a separate, local prototype for hashing, evidence verification, authentication, audit logs and rate limiting. The frontend currently uses demonstration data; the integrated frontend/backend and external database paths still need end-to-end verification. Do not deploy the development service publicly or use real credentials or records.
 
 ## Research limitations and ethical use
 
