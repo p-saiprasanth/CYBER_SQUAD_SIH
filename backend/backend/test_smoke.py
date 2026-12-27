@@ -26,6 +26,12 @@ class DemoAPITests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("status", response.json())
 
+    def test_config_diagnostic_does_not_expose_secret(self):
+        response = self.client.get('/config-test')
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn('secret', response.json())
+        self.assertIsInstance(response.json().get('secret_configured'), bool)
+
     def test_case_lifecycle(self):
         case = {
             "title": "Synthetic test case",
