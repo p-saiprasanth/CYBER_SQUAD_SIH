@@ -1,4 +1,4 @@
-# Cyber Squad — Investigation Graph Analysis Prototype
+# Cyber Squad (SIH) — Investigation Graph & Evidence Management Prototype
 
 An academic team prototype exploring how relationship graphs, structured evidence and explainable association scoring can support analysis of **synthetic** investigation cases. Developed in connection with the college-level Smart India Hackathon project.
 
@@ -22,12 +22,26 @@ Open **http://127.0.0.1:8000** (local machine only). At first startup, the termi
 
 Use fictional training data only. Do not expose this development service publicly.
 
+### Optional: connected React interface
+
+Keep the above Python backend running. In a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open **http://127.0.0.1:3000/local-demo** and sign in using the generated demo account. The React interface calls the same local FastAPI/SQLite backend for case creation, status updates, evidence hashing and verification, graph links and audit history. The original visual screens remain mockups; use `/local-demo` for the connected workflow.
+
+**Verified:** TypeScript checks, Vite production build and a headless Chromium end-to-end test all passed against a disposable SQLite backend; tested analyst/viewer access and cross-origin rejection. See [React setup and tests](frontend/LOCAL_DEMO.md).
+
 ## Original research components (separate prototypes)
 
 | Module | Purpose |
 | --- | --- |
 | `local_demo/` | Runnable integrated synthetic-data web/API/SQLite demo |
-| `frontend/` | React + TypeScript/Vite interface with case dashboard and investigation views; Cytoscape-based graph tooling |
+| `frontend/` | React + TypeScript/Vite visual prototype and connected `/local-demo` route; Cytoscape-based graph tooling |
 | `backend/backend/` | FastAPI demo routes for cases, entities, evidence, graph, dashboard, analysis, authentication and security; temporary in-memory storage and mock responses |
 | `database/` | PostgreSQL schema, synthetic seed and database documentation |
 | `AI_layer/` | Graph feature extraction, temporal proximity analysis, weighted association scoring and explanations |
@@ -49,15 +63,7 @@ React investigation dashboard
 
 ## Original prototype development (optional)
 
-The frontend declares Node.js, React, TypeScript and Vite dependencies:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-### Main backend (local demo)
+### Legacy standalone backend (mock data)
 
 From the repository root, create and activate a virtual environment, install the backend dependencies and use the real application entry point:
 
@@ -86,7 +92,7 @@ python -m pip install -r requirements.txt
 python test_api.py
 ```
 
-This module is a separate, local prototype for hashing, evidence verification, authentication, audit logs and rate limiting. The original frontend currently uses demonstration data; its live PostgreSQL/Neo4j integration remains unverified. The separate integrated local demo above is tested end to end. Do not deploy the development service publicly or use real credentials or records.
+This module is a separate, local prototype for hashing, evidence verification, authentication, audit logs and rate limiting. The original frontend screens use demonstration data; the separate `/local-demo` React route uses the integrated SQLite API. The live PostgreSQL/Neo4j integration of the research prototype remains unverified. The separate integrated local demo above is tested end to end. Do not deploy the development service publicly or use real credentials or records.
 
 ## Research limitations and ethical use
 
