@@ -1,7 +1,8 @@
 # Cyber Squad - PostgreSQL Database
 
 ## Database
-Supabase PostgreSQL
+
+Proposed PostgreSQL/Supabase schema and synthetic seed data for the original research prototype. The verified integrated demo uses a separate SQLite database described in [local_demo/README.md](../local_demo/README.md). Live PostgreSQL and Neo4j integration have not been verified; no cloud credentials are required for the local demo.
 
 ## Tables
 
