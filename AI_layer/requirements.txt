@@ -1,0 +1,2 @@
+# Optional experimental graph analysis module; not required by the main demo API.
+neo4j>=5,<7
