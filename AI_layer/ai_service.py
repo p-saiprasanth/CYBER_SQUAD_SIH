@@ -1,8 +1,8 @@
 from typing import Dict, Any
-from ai.graph_features import GraphFeatureExtractor
-from ai.temporal_analysis import TemporalAnalyzer
-from ai.link_prediction import LinkPredictor
-from ai.explanation import ExplainableAI
+from .graph_features import GraphFeatureExtractor
+from .temporal_analysis import TemporalAnalyzer
+from .link_prediction import LinkPredictor
+from .explanation import ExplainableAI
 
 class AIService:
     def __init__(self, uri: str = "neo4j://127.0.0.1:7687", auth: tuple = ("neo4j", "password"), database: str = "neo4j"):
