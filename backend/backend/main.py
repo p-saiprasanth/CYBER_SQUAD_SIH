@@ -45,6 +45,6 @@ from pathlib import Path
 @app.get("/config-test")
 def config_test():
     return {
-        "secret": SECRET_KEY,
+        "secret_configured": bool(SECRET_KEY),
         "env_exists": (Path(__file__).parent / ".env").exists()
     }
